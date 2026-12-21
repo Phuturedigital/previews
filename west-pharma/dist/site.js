@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const listen = (id, fn) => $(id).addEventListener('click',fn);
 const slides = [
- ['South Africa','Pharmaceuticals','& clinical supplies.',$('intro').textContent,'Explore supplies','#supplies'],
+ [$('kicker').textContent,'Pharmaceuticals','& clinical supplies.',$('intro').textContent,'Explore supplies','#supplies'],
  ['Distribution','From enquiry','to delivery.','Planning a delivery? Include your town, country and quantities so the team can check coverage.','Delivery areas','#distribution'],
  ['Procurement support','Your supply list,','one enquiry.','Bring your pharmaceutical and clinical requirements together in a single request for your facility.','How it works','#faq']
 ];

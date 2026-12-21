@@ -42,3 +42,18 @@ body{background:white}
 
 .concept{background:var(--deep);color:#fff;display:flex;justify-content:center;align-items:center;gap:6px 16px;padding:9px 14px;flex-wrap:wrap;text-align:center;font-size:.8125rem;line-height:1.4}.concept strong{color:var(--lime)}
 @media(max-width:620px){.concept{font-size:.75rem;gap:2px;flex-direction:column}}
+
+#contact{background:var(--paper)}
+.directory{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:44px}
+.directory a{display:flex;align-items:start;gap:14px;border-top:1px solid #c1d5c7;padding-top:28px;color:#425d51;font-size:.94rem;line-height:1.6}
+.directory svg{flex:none;background:var(--lime);color:var(--forest);border-radius:50%;width:48px;height:48px;padding:12px}
+.directory strong{display:block;color:var(--forest);font-size:1.5rem;line-height:1.25;letter-spacing:-.04em}
+.address{display:block;margin-top:12px;color:var(--green);font-weight:700;letter-spacing:-.025em;overflow-wrap:anywhere}
+.directory a:hover .address,.footerLinks a:hover{text-decoration:underline;text-underline-offset:4px}
+footer .footerLinks{border-top:1px solid #ffffff3d;padding-block:32px;font-size:.93rem;flex-wrap:wrap}
+.footerLinks div,.footerLinks>a{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.footerLinks>a{gap:10px;color:var(--lime);font-weight:700}
+@media(min-width:921px) and (max-width:1180px){#nav{gap:1.45vw}.bar{gap:12px}.bar .btn{padding-inline:14px}}
+@media(max-width:1070px){.directory a{flex-direction:column}}
+@media(max-width:760px){.directory{grid-template-columns:1fr;gap:24px;margin-top:28px}.directory a{flex-direction:row;padding-top:22px}.address{margin-top:4px}.directory strong{font-size:1.28rem}.hero .buttons a:last-child{flex-basis:100%}}
+@media(max-width:355px){.hero .buttons>*{flex-basis:100%}.directory a{gap:10px;font-size:.85rem}.directory svg{width:38px;height:38px;padding:9px}}
