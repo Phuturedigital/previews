@@ -30,3 +30,15 @@ function send(channel){const full=summary.value;const url=channel==='wa'?'https:
 $('#send-whatsapp').addEventListener('click',()=>send('wa'));$('#send-email').addEventListener('click',()=>send('email'));
 count();
 })();
+(()=>{
+const route=document.querySelector('#route'),q=document.querySelector('#quote-form');
+if(q){try{const v=JSON.parse(sessionStorage.getItem('suburbs'));if(v){q.elements['from-address'].value=v.from;q.elements['to-address'].value=v.to;sessionStorage.removeItem('suburbs')}}catch{}}
+if(!route)return;
+const dialog=document.querySelector('dialog');let v;
+route.onsubmit=e=>{e.preventDefault();v=Object.fromEntries(new FormData(route));document.querySelector('#trip').textContent=v.from+' → '+v.to;document.querySelector('#quick').href='https://wa.me/27644770647?text='+encodeURIComponent('Hi Mini Move Specialist! Could I get a quote for a move from '+v.from+' to '+v.to+'?');dialog.showModal()};
+document.querySelector('#close').onclick=()=>dialog.close();
+document.querySelector('#long').onclick=()=>{try{sessionStorage.setItem('suburbs',JSON.stringify(v))}catch{}};
+document.querySelectorAll('[data-photo]').forEach(el=>el.ontoggle=()=>{if(el.open)document.querySelector('#process-photo').src=el.dataset.photo});
+let i=0;const reviews=['Great communication from Lisa throughout the whole process.','Very efficient and professional service. Would recommend any day.','Amazing service!! Top marks for an awesome team'];
+document.querySelectorAll('.feedback button').forEach((el,n)=>el.onclick=()=>{i=(i+(n?1:2))%3;document.querySelector('blockquote').textContent='“'+reviews[i]+'”'});
+})();
