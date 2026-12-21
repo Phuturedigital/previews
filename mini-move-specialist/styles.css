@@ -16,3 +16,32 @@
 .footgrid a:has(.symbol){display:flex;align-items:baseline;line-height:1.6}.footgrid .symbol{align-self:flex-start;margin-top:.18em}
 @media(max-width:520px){.routes{justify-content:space-between;gap:4px;font-size:12px}.routes a{flex:1;flex-direction:column;justify-content:center;white-space:nowrap;gap:4px}.routes .symbol{margin:0}.nav-actions .btn{gap:6px}.nav-actions .symbol{width:14px;height:14px}.feedback a{display:block;margin:16px 0}.hero-copy{min-width:0}}
 @media(max-width:370px){.routes{font-size:10px}.nav-actions .btn{padding:8px;font-size:11px}.routes a:first-child{flex:1.5}}
+
+/* Keep form actions clear of fixed controls and the sticky header. */
+body:has(#quote-form) .floating { display:none }
+.step-panel, #quote-result, .quote-form :is(input,select,textarea) {scroll-margin-top:112px}
+.quote-layout:has(#quote-result:not([hidden])) .wizard-nav {display:none}
+.inventory-item input {flex:none;min-height:42px}
+.inventory-item {overflow-wrap:anywhere}
+.routes a {min-height:44px}
+@media(max-width:820px){
+ .wizard-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .step-tab {min-width:0;padding:12px 1px;text-align:center;font-size:clamp(11px,3vw,13px);min-height:46px}
+ .quote-aside h2 {margin-bottom:12px}
+ .quote-layout:has(#quote-result:not([hidden])) .quote-aside {display:none}
+ .quote-layout {grid-template-columns:minmax(0,1fr);gap:14px}
+ .page-head {padding:32px 0}
+ .page-head p {font-size:15px}
+ .form-grid {gap:10px}
+ .quote-form :is(input,select,textarea) {font-size:16px}
+ .intro {padding-bottom:16px}
+}
+@media(max-width:520px){
+ .wizard-actions,.quote-form .actions {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .wizard-actions #prev-step {order:1}
+ .wizard-actions .btn,.quote-form .actions .btn {width:100%;min-height:48px}
+ .routes a {min-height:48px}
+ .extra-row {grid-template-columns:minmax(0,1fr) 66px}
+ .extra-row button {grid-column:1/-1;justify-self:end;min-height:36px}
+ .quote-form {padding:18px 15px}
+}
