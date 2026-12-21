@@ -51,3 +51,13 @@ body:has(#quote-form) .floating { display:none }
  #route{max-width:52%}
  .intro p{max-width:38%}
 }
+
+.inventory-grid{align-items:start}
+.inventory-item{display:block}
+.qty-line{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px}
+.size-option{grid-column:1/-1;background:#f8f5ef;padding:0 10px;border-radius:8px;margin-top:6px;font-size:12px}
+.size-option label:first-child{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:600}
+.size-option input.oversize{width:19px;height:19px;min-height:0;margin:0;padding:0;accent-color:var(--red)}
+.size-option:has(:checked){background:#fff1e4}
+.size-option label:last-child{display:block;padding-bottom:10px}
+.size-option textarea{display:block;width:100%;margin-top:6px;resize:vertical;padding:8px;border:1px solid #d9d0c4;border-radius:6px;font:inherit;font-size:16px}
