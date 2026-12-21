@@ -45,3 +45,9 @@ body:has(#quote-form) .floating { display:none }
  .extra-row button {grid-column:1/-1;justify-self:end;min-height:36px}
  .quote-form {padding:18px 15px}
 }
+#team .split img{height:auto;aspect-ratio:3/2;object-fit:contain}
+@media(min-width:821px) and (max-width:1100px){
+ .scene{background:linear-gradient(90deg,#fff1e2 0%,#fff1e2ec 31%,transparent 61%),linear-gradient(to top,transparent 45vw,#fff1e2 54vw),url(home.webp) right bottom/100% auto no-repeat,#fff1e2}
+ #route{max-width:52%}
+ .intro p{max-width:38%}
+}
