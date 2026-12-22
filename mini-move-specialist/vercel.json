@@ -74,6 +74,61 @@
       "source": "/legal/cookie-policy-za",
       "destination": "/cookie-policy-za.html",
       "permanent": true
+    },
+    {
+      "source": "/get-a-quote/",
+      "destination": "/quote.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/moving-service/",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/",
+      "destination": "/reviews.html",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/2/",
+      "destination": "/reviews.html",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/3/",
+      "destination": "/reviews.html",
+      "permanent": true
+    },
+    {
+      "source": "/legal/",
+      "destination": "/legal.html",
+      "permanent": true
+    },
+    {
+      "source": "/legal/privacy-policy/",
+      "destination": "/privacy-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/legal/terms-and-conditions/",
+      "destination": "/terms-and-conditions.html",
+      "permanent": true
+    },
+    {
+      "source": "/legal/cookie-policy-za/",
+      "destination": "/cookie-policy-za.html",
+      "permanent": true
     }
   ]
 }
