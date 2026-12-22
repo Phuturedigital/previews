@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.minimovespecialist.co.za/sitemap.xml
