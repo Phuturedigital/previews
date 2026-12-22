@@ -70,10 +70,14 @@ $('#download-inventory').addEventListener('click',save);
 function send(channel){const full=summary.value;const url=channel==='wa'?'https://wa.me/27644770647?text='+encodeURIComponent(full):'mailto:lisa@minimovespecialist.co.za?subject='+encodeURIComponent('Moving quote enquiry')+'&body='+encodeURIComponent(full);if(url.length>1800){if(!save())return;status.textContent='Your inventory is long, so a PDF was downloaded. Attach it in WhatsApp or email before sending.';const short='Hi Mini Move Specialist! I would like a moving quote. I have prepared my detailed moving inventory PDF and will attach it to this message. Please let me know availability and next steps.';location.href=channel==='wa'?'https://wa.me/27644770647?text='+encodeURIComponent(short):'mailto:lisa@minimovespecialist.co.za?subject=Moving%20quote%20enquiry&body='+encodeURIComponent(short)}else location.href=url}
 $('#send-whatsapp').addEventListener('click',()=>send('wa'));$('#send-email').addEventListener('click',()=>send('email'));
 count();
+form.resumeStep=n=>{
+  let allowed=0;
+  while(allowed<n&&allowed<2&&!$$('input,select,textarea',panels[allowed]).some(x=>!x.disabled&&!x.validity.valid))allowed++;
+  maxStep=allowed;show(allowed);
+};
 })();
 (()=>{
 const route=document.querySelector('#route'),q=document.querySelector('#quote-form');
-if(q){try{const v=JSON.parse(sessionStorage.getItem('suburbs'));if(v){q.elements['from-address'].value=v.from;q.elements['to-address'].value=v.to;sessionStorage.removeItem('suburbs')}}catch{}}
 if(!route)return;
 const dialog=document.querySelector('dialog');let v;
 route.onsubmit=e=>{e.preventDefault();v=Object.fromEntries(new FormData(route));document.querySelector('#trip').textContent=v.from+' → '+v.to;document.querySelector('#quick').href='https://wa.me/27644770647?text='+encodeURIComponent('Hi Mini Move Specialist! Could I get a quote for a move from '+v.from+' to '+v.to+'?');dialog.showModal()};
@@ -82,4 +86,86 @@ document.querySelector('#long').onclick=()=>{try{sessionStorage.setItem('suburbs
 document.querySelectorAll('[data-photo]').forEach(el=>el.ontoggle=()=>{if(el.open)document.querySelector('#process-photo').src=el.dataset.photo});
 let i=0;const reviews=['Great communication from Lisa throughout the whole process.','Very efficient and professional service. Would recommend any day.','Amazing service!! Top marks for an awesome team'];
 document.querySelectorAll('.feedback button').forEach((el,n)=>el.onclick=()=>{i=(i+(n?1:2))%3;document.querySelector('blockquote').textContent='“'+reviews[i]+'”'});
+})();
+(()=>{
+const route=document.querySelector('#route'), form=document.querySelector('#quote-form');
+if(!route&&!form)return;
+const key='miniMove.draft.1',life=30*86400000;
+let draft=null,trip=null;
+try{
+  draft=JSON.parse(localStorage.getItem(key));
+  if(draft&&(!(draft.until>Date.now())||!draft.fields)){localStorage.removeItem(key);draft=null}
+}catch{}
+const area=document.createElement('div');area.className='memory';
+area.innerHTML='<label><input type="checkbox"> Save my details and inventory on this device for 30 days</label><span role="status"></span><button type="button" hidden>Clear saved details</button>';
+const check=area.querySelector('input'),status=area.querySelector('span'),clear=area.querySelector('button');
+function remove(){
+  try{localStorage.removeItem(key);draft=null;check.checked=false;clear.hidden=true;status.textContent='Saved copy cleared.';return true}
+  catch{status.textContent='Unable to clear. Check your browser settings.';return false}
+}
+if(route){
+  const from=route.elements.from,to=route.elements.to;
+  const swap=document.createElement('button');swap.id='swap-route';swap.type='button';swap.setAttribute('aria-label','Swap pickup and destination');
+  swap.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg>';
+  route.append(swap);swap.onclick=()=>{[from.value,to.value]=[to.value,from.value]};
+  if(draft){
+    from.value=draft.fields['from-address']||'';to.value=draft.fields['to-address']||'';
+    area.querySelector('label').remove();clear.hidden=false;
+    const link=document.createElement('a');link.href='quote.html';link.textContent='Resume saved inventory';area.prepend(link);
+    route.after(area);clear.onclick=()=>{if(remove()){link.remove();from.value=to.value=''}};
+  }
+  return;
+}
+try{trip=JSON.parse(sessionStorage.getItem('suburbs'));sessionStorage.removeItem('suburbs')}catch{}
+const result=document.querySelector('#quote-result');
+form.prepend(area);
+const named=[...form.querySelectorAll('[name]')].filter(x=>x.name!=='Confirmed');
+const rows=()=>[...form.querySelectorAll('.inventory-item,.extra-row')];
+const id=row=>row.querySelector('[data-group]')?.getAttribute('aria-label');
+let saving=false;
+function saveDraft(){
+  if(!saving)return;
+  const fields=Object.fromEntries(named.map(x=>[x.name,x.type==='checkbox'?x.checked:x.value]));
+  const items=rows().filter(row=>!id(row)||row.querySelector('input[type=number]').value).map(row=>({
+    key:id(row),name:row.querySelector('.extra-name')?.value,qty:row.querySelector('input[type=number]').value,
+    bulky:row.querySelector('.oversize').checked,note:row.querySelector('textarea').value
+  }));
+  const step=Number(form.querySelector('[data-step]:not([hidden])').dataset.step);
+  try{
+    localStorage.setItem(key,JSON.stringify({fields,items,step,until:Date.now()+life}));
+    clear.hidden=false;status.textContent='Saved on this device.';
+  }catch{status.textContent='Saving unavailable. You can still complete your quote.';check.checked=saving=false}
+}
+check.onchange=()=>{saving=check.checked;if(saving)saveDraft();else remove()};
+clear.onclick=()=>{saving=false;remove()};
+if(draft){
+  const changed=trip&&['from','to'].some(k=>trip[k]!==draft.fields[k+'-address']);
+  if(changed&&!confirm('Use this new route with your saved contact details and inventory? Cancel to keep your saved draft separate and start a blank quote.')){
+    clear.hidden=false;status.textContent='Previous draft kept. Saving this quote will replace it.';
+  }else{
+    for(const x of named){
+      if(!Object.hasOwn(draft.fields,x.name)||changed&&/^(from|to)-/.test(x.name))continue;
+      if(x.type==='checkbox'){x.checked=draft.fields[x.name];x.dispatchEvent(new Event('change'))}
+      else x.value=draft.fields[x.name];
+    }
+    const map=new Map(rows().map(row=>[id(row),row]));
+    for(const item of draft.items){
+      let row=map.get(item.key);
+      if(!item.key){document.querySelector('#add-item').click();row=form.querySelector('.extra-row:last-child');row.querySelector('.extra-name').value=item.name}
+      if(!row)continue;
+      const qty=row.querySelector('input[type=number]'),flag=row.querySelector('.oversize');
+      qty.value=item.qty;qty.dispatchEvent(new Event('input'));flag.checked=item.bulky;flag.dispatchEvent(new Event('change'));
+      row.querySelector('textarea').value=item.note;
+    }
+    form.dispatchEvent(new Event('input'));
+    form.resumeStep(changed?1:draft.step);
+    saving=check.checked=true;clear.hidden=false;status.textContent='Saved inventory restored. Please review your details.';
+  }
+}
+if(trip){for(const k of ['from','to'])form.elements[k+'-address'].value=trip[k];saveDraft()}
+form.addEventListener('input',e=>{if(!area.contains(e.target))saveDraft()});
+form.addEventListener('click',e=>{if(e.target.closest('button')&&!area.contains(e.target))saveDraft()});
+document.querySelectorAll('[data-jump]').forEach(t=>t.addEventListener('click',saveDraft));
+form.addEventListener('submit',()=>{if(!result.hidden){saveDraft();result.prepend(area)}});
+document.querySelector('#edit-quote').addEventListener('click',()=>form.prepend(area));
 })();

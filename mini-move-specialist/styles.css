@@ -121,3 +121,20 @@ body:has(.law) .floating,body:has(.review-grid) .floating{display:none}
 .google-list p{font-size:14px;white-space:pre-line}
 .feedback:has(+ .google-panel){padding-bottom:16px}
 @media(max-width:540px){.google-panel .btn{width:100%}}
+
+#place-menu{position:fixed;z-index:9999;overflow:auto;background:white;color:#231e1d;border:1px solid #eee0d6;box-shadow:0 12px 32px #36120721;border-radius:16px;padding:5px;overscroll-behavior:contain;font:500 14px/1.45 Poppins,Arial,sans-serif}
+#place-menu div{padding:12px;cursor:pointer;border-radius:11px}
+#place-menu div:is(:hover,[aria-selected=true]){color:#af101a;background:#fff1e6}
+#route #swap-route{order:1;color:var(--red);background:#fff4ed;width:36px;height:36px;margin:0 7px 0 2px}
+#route label+label{order:2;border:0;padding-left:0}
+#route button:not(#swap-route){order:3}
+.memory{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;font-size:12px;line-height:1.6;color:#514844;margin:0 0 18px}
+.memory label{display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:500}
+.memory label input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--red)}
+.memory button,.memory a{background:none;border:0;font:inherit;color:#a70f17;font-weight:600;text-decoration:underline;cursor:pointer;padding:5px 0}
+#route+.memory{margin:6px 0 0;width:fit-content;background:#fff9f1eb;border-radius:14px;padding:2px 12px}
+@media(max-width:480px){#route #swap-route{width:32px;height:34px;margin:0 5px 0 0}#route label{font-size:11px}#route input::placeholder{font-size:10px}}
+
+#route input:focus-visible{outline:none;box-shadow:0 2px var(--red)}
+#route label:focus-within{color:var(--red)}
+#route input:focus{color:#211e1c}
